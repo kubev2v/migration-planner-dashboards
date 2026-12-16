@@ -23,13 +23,303 @@ data:
       "graphTooltip": 0,
       "id": 1001953,
       "links": [],
-      "panels": [],
+      "panels": [
+        {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 0
+          },
+          "id": 1,
+          "panels": [],
+          "title": "External integrations",
+          "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${Datasource}"
+          },
+          "description": "Completed Kafka outcomes in the selected time range, including successes and final failures.",
+          "gridPos": {
+            "h": 4,
+            "w": 8,
+            "x": 0,
+            "y": 1
+          },
+          "id": 4,
+          "options": {
+            "colorMode": "none",
+            "graphMode": "none",
+            "reduceOptions": {
+              "calcs": ["lastNotNull"],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value"
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${Datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(assisted_migrations_integration_attempts_total{service=\"migration-planner-metrics\",namespace=\"$namespace\",integration=\"kafka\"}[$__range]))",
+              "format": "time_series",
+              "instant": true,
+              "range": false,
+              "refId": "A"
+            }
+          ],
+          "title": "Kafka total",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${Datasource}"
+          },
+          "description": "Completed notification outcomes in the selected time range, including successes and final failures.",
+          "gridPos": {
+            "h": 4,
+            "w": 8,
+            "x": 8,
+            "y": 1
+          },
+          "id": 5,
+          "options": {
+            "colorMode": "none",
+            "graphMode": "none",
+            "reduceOptions": {
+              "calcs": ["lastNotNull"],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value"
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${Datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(assisted_migrations_integration_attempts_total{service=\"migration-planner-metrics\",namespace=\"$namespace\",integration=\"notification\"}[$__range]))",
+              "format": "time_series",
+              "instant": true,
+              "range": false,
+              "refId": "A"
+            }
+          ],
+          "title": "Notification total",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${Datasource}"
+          },
+          "description": "Completed IAM lookups in the selected time range, including successes and failures.",
+          "gridPos": {
+            "h": 4,
+            "w": 8,
+            "x": 16,
+            "y": 1
+          },
+          "id": 6,
+          "options": {
+            "colorMode": "none",
+            "graphMode": "none",
+            "reduceOptions": {
+              "calcs": ["lastNotNull"],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value"
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${Datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum(increase(assisted_migrations_integration_attempts_total{service=\"migration-planner-metrics\",namespace=\"$namespace\",integration=\"iam\"}[$__range]))",
+              "format": "time_series",
+              "instant": true,
+              "range": false,
+              "refId": "A"
+            }
+          ],
+          "title": "IAM total",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${Datasource}"
+          },
+          "description": "Final planner outcomes across pods during the selected time range.",
+          "gridPos": {
+            "h": 9,
+            "w": 10,
+            "x": 0,
+            "y": 5
+          },
+          "id": 2,
+          "options": {
+            "cellHeight": "sm",
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": false,
+                "displayName": "Integration"
+              }
+            ]
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${Datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum by (integration, result) (increase(assisted_migrations_integration_attempts_total{service=\"migration-planner-metrics\",namespace=\"$namespace\"}[$__range]))",
+              "format": "table",
+              "instant": true,
+              "range": false,
+              "refId": "A"
+            }
+          ],
+          "title": "Completed integration outcomes",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true
+                },
+                "indexByName": {
+                  "integration": 0,
+                  "result": 1,
+                  "Value": 2
+                },
+                "renameByName": {
+                  "integration": "Integration",
+                  "result": "Result",
+                  "Value": "Completed"
+                }
+              }
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${Datasource}"
+          },
+          "description": "Each point shows final failures across planner pods over the preceding hour. Outbox retries contribute only their final result.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisLabel": "Failures in preceding hour",
+                "lineWidth": 2
+              },
+              "min": 0,
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 14,
+            "x": 10,
+            "y": 5
+          },
+          "id": 3,
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${Datasource}"
+              },
+              "editorMode": "code",
+              "expr": "sum by (integration) (increase(assisted_migrations_integration_attempts_total{service=\"migration-planner-metrics\",namespace=\"$namespace\",result=\"fail\"}[1h]))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{integration}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "Final integration failures over time",
+          "type": "timeseries"
+        }
+      ],
       "preload": false,
       "refresh": "",
       "schemaVersion": 41,
       "tags": [],
       "templating": {
-        "list": []
+        "list": [
+          {
+            "current": {
+              "text": "crcs02ue1-prometheus",
+              "value": "PDD8BE47D10408F45"
+            },
+            "includeAll": false,
+            "label": "Datasource",
+            "name": "Datasource",
+            "options": [],
+            "query": "prometheus",
+            "refresh": 1,
+            "regex": "crcs02ue1-prometheus|crcp01ue1-prometheus",
+            "type": "datasource"
+          },
+          {
+            "current": {
+              "text": "assisted-migration-stage",
+              "value": "assisted-migration-stage"
+            },
+            "datasource": {
+              "type": "prometheus",
+              "uid": "${Datasource}"
+            },
+            "definition": "label_values(up{service=\"migration-planner-metrics\"}, namespace)",
+            "includeAll": false,
+            "label": "Namespace",
+            "name": "namespace",
+            "options": [],
+            "query": {
+              "qryType": 1,
+              "query": "label_values(up{service=\"migration-planner-metrics\"}, namespace)",
+              "refId": "PrometheusVariableQueryEditor-VariableQuery"
+            },
+            "refresh": 1,
+            "regex": "",
+            "sort": 1,
+            "type": "query",
+            "multi": false
+          }
+        ]
       },
       "time": {
         "from": "now-6h",
@@ -39,8 +329,8 @@ data:
       "timezone": "browser",
       "title": "Service Dashboards",
       "uid": "deg3jpmyvl7gga",
-      "version": 10,
-      "description": "Migration planner service dashboard. Panels will be added as new planner metrics are implemented."
+      "version": 12,
+      "description": "Migration planner service dashboard for notification, Kafka, and IAM outcomes."
     }
 kind: ConfigMap
 metadata:
